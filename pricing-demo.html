@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démonstration - Composant Carte de Prix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .pricing-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-card {
+            width: 100%;
+            max-width: 350px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: "Populaire";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #667eea;
+            color: white;
+            padding: 5px 40px;
+            font-size: 12px;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 30px;
+            color: #555;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn.secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn.secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .controls button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .controls button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pricing-card {
+                max-width: 100%;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Composant Carte de Prix</h1>
+        <p>Démonstration du composant réutilisable avec JavaScript</p>
+    </div>
+
+    <div class="pricing-container">
+        <!-- Les cartes seront générées dynamiquement par JavaScript -->
+    </div>
+
+    <div class="controls">
+        <h3>Contrôles de démonstration</h3>
+        <button onclick="addCustomCard()">Ajouter une carte personnalisée</button>
+        <button onclick="resetCards()">Réinitialiser</button>
+        <button onclick="showSelectedPlan()">Afficher le plan sélectionné</button>
+    </div>
+
+    <script src="pricing-card-component.js"></script>
+    <script>
+        // Configuration personnalisée pour la démonstration
+        const customConfigs = [
+            {
+                title: 'Starter',
+                price: 5.99,
+                period: '/mois',
+                features: [
+                    '500 Mo de stockage',
+                    'Support par email',
+                    'Fonctionnalités de base'
+                ],
+                buttonText: 'Essayer gratuitement',
+                planId: 'starter',
+                onSelect: (planId, price) => {
+                    pricingCardManager.showNotification(`Plan ${planId} sélectionné! Redirection vers l'inscription...`, 'info');
+                }
+            },
+            {
+                title: 'Business',
+                price: 29.99,
+                period: '/mois',
+                features: [
+                    '50 Go de stockage',
+                    'Support prioritaire',
+                    'Fonctionnalités avancées',
+                    'Intégrations tierces',
+                    'Rapports détaillés'
+                ],
+                buttonText: 'Commencer l\'essai',
+                planId: 'business',
+                featured: true,
+                onSelect: (planId, price) => {
+                    pricingCardManager.showNotification(`Plan Business sélectionné! Contactez notre équipe.`, 'success');
+                }
+            },
+            {
+                title: 'Enterprise',
+                price: 99.99,
+                period: '/mois',
+                features: [
+                    'Stockage illimité',
+                    'Support dédié 24/7',
+                    'Fonctionnalités personnalisées',
+                    'Formation complète',
+                    'SLA garanti',
+                    'Gestion multi-équipes'
+                ],
+                buttonText: 'Demander un devis',
+                buttonClass: 'secondary',
+                planId: 'enterprise',
+                onSelect: (planId, price) => {
+                    pricingCardManager.showNotification(`Plan Enterprise demandé! Notre équipe vous contactera.`, 'warning');
+                }
+            }
+        ];
+
+        // Fonction pour ajouter une carte personnalisée
+        function addCustomCard() {
+            const randomConfig = {
+                title: 'Plan Personnalisé',
+                price: Math.floor(Math.random() * 50) + 10,
+                period: '/mois',
+                features: [
+                    'Fonctionnalité personnalisée 1',
+                    'Fonctionnalité personnalisée 2',
+                    'Support personnalisé'
+                ],
+                buttonText: 'En savoir plus',
+                planId: `custom_${Date.now()}`,
+                onSelect: (planId, price) => {
+                    pricingCardManager.showNotification(`Carte personnalisée ${planId} sélectionnée!`, 'info');
+                }
+            };
+
+            pricingCardManager.addCard(randomConfig);
+            pricingCardManager.renderAll('.pricing-container');
+        }
+
+        // Fonction pour réinitialiser les cartes
+        function resetCards() {
+            pricingCardManager.cards = [];
+            customConfigs.forEach(config => {
+                pricingCardManager.addCard(config);
+            });
+            pricingCardManager.renderAll('.pricing-container');
+            pricingCardManager.showNotification('Cartes réinitialisées!', 'info');
+        }
+
+        // Fonction pour afficher le plan sélectionné
+        function showSelectedPlan() {
+            const selected = pricingCardManager.getSelectedPlan();
+            if (selected) {
+                pricingCardManager.showNotification(`Plan actuellement sélectionné: ${selected.planId} (${selected.price}$)`, 'info');
+            } else {
+                pricingCardManager.showNotification('Aucun plan sélectionné', 'warning');
+            }
+        }
+
+        // Initialisation avec les configurations personnalisées
+        document.addEventListener('DOMContentLoaded', function() {
+            customConfigs.forEach(config => {
+                pricingCardManager.addCard(config);
+            });
+            pricingCardManager.renderAll('.pricing-container');
+        });
+    </script>
+</body>
+</html>

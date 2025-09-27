@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte de Prix - Composant Réutilisable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .pricing-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .pricing-card {
+            width: 100%;
+            max-width: 350px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: "Populaire";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #667eea;
+            color: white;
+            padding: 5px 40px;
+            font-size: 12px;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 30px;
+            color: #555;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn.secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn.secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pricing-card {
+                max-width: 100%;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <!-- Carte de base -->
+        <div class="pricing-card" data-plan="basic">
+            <h2 class="title">Forfait de Base</h2>
+            <p class="price">9,99 $<span class="price-period">/mois</span></p>
+            
+            <ul class="features">
+                <li>1 Go de stockage</li>
+                <li>Assistance de base</li>
+                <li>Toutes les fonctionnalités principales</li>
+                <li>Support par email</li>
+            </ul>
+            
+            <button class="btn" onclick="selectPlan('basic', 9.99)">Démarrer l'essai</button>
+        </div>
+
+        <!-- Carte populaire -->
+        <div class="pricing-card featured" data-plan="pro">
+            <h2 class="title">Forfait Pro</h2>
+            <p class="price">19,99 $<span class="price-period">/mois</span></p>
+            
+            <ul class="features">
+                <li>10 Go de stockage</li>
+                <li>Assistance prioritaire</li>
+                <li>Toutes les fonctionnalités avancées</li>
+                <li>Support 24/7</li>
+                <li>Intégrations API</li>
+            </ul>
+            
+            <button class="btn" onclick="selectPlan('pro', 19.99)">Commencer maintenant</button>
+        </div>
+
+        <!-- Carte entreprise -->
+        <div class="pricing-card" data-plan="enterprise">
+            <h2 class="title">Forfait Entreprise</h2>
+            <p class="price">49,99 $<span class="price-period">/mois</span></p>
+            
+            <ul class="features">
+                <li>Stockage illimité</li>
+                <li>Assistance dédiée</li>
+                <li>Fonctionnalités personnalisées</li>
+                <li>Support téléphonique</li>
+                <li>Formation personnalisée</li>
+                <li>Gestion multi-utilisateurs</li>
+            </ul>
+            
+            <button class="btn secondary" onclick="selectPlan('enterprise', 49.99)">Nous contacter</button>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour gérer la sélection de plan
+        function selectPlan(planType, price) {
+            // Animation de feedback
+            const card = document.querySelector(`[data-plan="${planType}"]`);
+            card.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 150);
+
+            // Simulation de l'action (remplacer par votre logique)
+            console.log(`Plan sélectionné: ${planType} - Prix: ${price}$`);
+            
+            // Affichage d'une notification
+            showNotification(`Plan ${planType} sélectionné pour ${price}$/mois`);
+            
+            // Ici vous pouvez ajouter votre logique de redirection ou de traitement
+            // window.location.href = `/checkout?plan=${planType}&price=${price}`;
+        }
+
+        // Fonction pour afficher des notifications
+        function showNotification(message) {
+            // Créer l'élément de notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-family: 'Segoe UI', sans-serif;
+                font-weight: 500;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animation d'entrée
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Suppression automatique après 3 secondes
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Animation d'entrée des cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.pricing-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+
+        // Gestion des événements de clavier pour l'accessibilité
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const focusedElement = document.activeElement;
+                if (focusedElement.classList.contains('btn')) {
+                    focusedElement.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
